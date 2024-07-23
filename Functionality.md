@@ -51,7 +51,13 @@ Refer to this [example](https://github.com/ArcaneMirage/AutomaticTouchUI) on how
 
 `emitUIEvent: (descriptor: string | object) => boolean`
 
-Used to send events to UE.
+Used to send events to UE. it can send strings or JSON objects
+```
+window.ArcanePlayer.emitUIEvent('MyCustomEventWithoutData');
+window.ArcanePlayer.emitUIEvent({ event: 'MyCustomEventWithData', data: {
+      foo: 'bar',
+} });
+```
 
 ***
 
@@ -59,7 +65,23 @@ Used to send events to UE.
 
 Used to add listeners for events coming from UE.
 
+If the response from UE is a json, you'll need to set the descriptor
+of the listener as 'event.' + name or 'cmd.' + name, this response will
+look like this:
+
+```
+window.ArcanePlayer.onReceiveEvent('event.MyCustomEventWithData', (response) => {
+   console.log({ ArcaneResponse: response }); // { "foo": "bar" }
+});
+{
+   "event": "MyCustomEventWithData",
+    "data": {
+        "foo": "bar"
+        }
+}
+```
 ***
+
 #### Receiving files from UE
 You can send any file from UE to the frontend using the [Send File](https://docs.unrealengine.com/5.3/en-US/BlueprintAPI/PixelStreaming/SendFile/) blueprint, by default the player has a progress and download button if you don't want to implement your own, to override this you need to add listeners to the `fileProgress` and `fileReceived` player events like this:
 
