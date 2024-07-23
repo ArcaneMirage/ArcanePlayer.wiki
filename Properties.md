@@ -1,4 +1,3 @@
-# Properties
 `id="arcane-player"`
 
 ***
@@ -68,6 +67,3 @@
 (optional) enables mic passthrough to the UE experience
 
 ***
-
-# Event Types
-`loading | ready | idle | disconnected | exit | afkWarning | afkWarningDeactivate | afkTimedOut | fileProgress | fileReceived`
