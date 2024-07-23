@@ -60,7 +60,7 @@ Used to send events to UE.
 Used to add listeners for events coming from UE.
 
 ***
-#### Receiving files from UE:
+#### Receiving files from UE
 You can send any file from UE to the frontend using the [Send File](https://docs.unrealengine.com/5.3/en-US/BlueprintAPI/PixelStreaming/SendFile/) blueprint, by default the player has a progress and download button if you don't want to implement your own, to override this you need to add listeners to the `fileProgress` and `fileReceived` player events like this:
 
 ```
